@@ -1,0 +1,1729 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Code Quest</title>
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+
+<body>
+
+
+    <!-- ДЕКОРАТИВНЫЕ ЭЛЕМЕНТЫ -->
+
+    <div class="decorations">
+
+        <span class="star star1">★</span>
+        <span class="star star2">★</span>
+        <span class="star star3">★</span>
+
+        <span class="heart heart1">♥</span>
+        <span class="heart heart2">♥</span>
+        <span class="heart heart3">♥</span>
+
+
+        <div class="sakura sakura-left">
+
+            <span>🌸</span>
+            <span>🌸</span>
+            <span>🌸</span>
+
+        </div>
+
+
+        <div class="sakura sakura-right">
+
+            <span>🌸</span>
+            <span>🌸</span>
+            <span>🌸</span>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- ГЛАВНАЯ СТРАНИЦА -->
+
+    <h1>Code Quest</h1>
+
+    <p>
+        Изучай программирование в игровом формате
+    </p>
+
+
+    <h2>
+        Выбери язык программирования
+    </h2>
+
+
+    <button
+        class="language-button"
+        onclick="showLessons('Python')"
+    >
+
+        Python
+
+    </button>
+
+
+    <button
+        class="language-button"
+        onclick="showLessons('Pascal')"
+    >
+
+        Pascal
+
+    </button>
+
+
+
+    <!-- ЗДЕСЬ ПОЯВЛЯЕТСЯ СОДЕРЖИМОЕ -->
+
+    <div id="course"></div>
+
+
+
+    <script>
+
+
+        /*
+        ==================================================
+        ДАННЫЕ УРОКОВ PYTHON
+        ==================================================
+        */
+
+
+        const pythonLessons = {
+
+
+            variables: {
+
+                title: "Переменные",
+
+                theory:
+                    "Переменная — это имя, под которым программа хранит определённое значение.",
+
+                code:
+`name = "Alex"
+age = 16`,
+
+                questions: [
+
+                    {
+                        type: "choice",
+
+                        question:
+                            "Что такое переменная?",
+
+                        options: [
+                            "Место для хранения значения",
+                            "Команда для запуска программы",
+                            "Название компьютера",
+                            "Ошибка в программе"
+                        ],
+
+                        answer:
+                            "Место для хранения значения"
+                    },
+
+
+                    {
+                        type: "choice",
+
+                        question:
+                            "Как правильно создать переменную age со значением 16?",
+
+                        options: [
+                            "age = 16",
+                            "16 = age",
+                            "age == 16",
+                            "create age 16"
+                        ],
+
+                        answer:
+                            "age = 16"
+                    },
+
+
+                    {
+                        type: "choice",
+
+                        question:
+                            "Какое значение будет находиться в переменной score?",
+
+                        code:
+`score = 100`,
+
+                        options: [
+                            "100",
+                            "score",
+                            "0",
+                            "Ошибка"
+                        ],
+
+                        answer:
+                            "100"
+                    },
+
+
+                    {
+                        type: "choice",
+
+                        question:
+                            "Найди ошибку в коде:",
+
+                        code:
+`name = Alex`,
+
+                        options: [
+                            "У текста нет кавычек",
+                            "Нельзя использовать name",
+                            "Нужно поставить знак ==",
+                            "Ошибки нет"
+                        ],
+
+                        answer:
+                            "У текста нет кавычек"
+                    },
+
+
+                    {
+                        type: "input",
+
+                        question:
+                            "Напиши код, который создаёт переменную number со значением 10.",
+
+                        answer:
+                            "number = 10"
+                    }
+
+                ]
+
+            },
+
+
+            types: {
+
+                title: "Типы данных",
+
+                theory:
+                    "Тип данных определяет, какую информацию хранит переменная. В Python часто используются int, float, str и bool.",
+
+                code:
+`age = 16
+price = 10.5
+name = "Alex"
+is_student = True`,
+
+                questions: [
+
+                    {
+                        type: "choice",
+
+                        question:
+                            "Какой тип данных используется для целых чисел?",
+
+                        options: [
+                            "int",
+                            "str",
+                            "float",
+                            "bool"
+                        ],
+
+                        answer:
+                            "int"
+                    },
+
+
+                    {
+                        type: "choice",
+
+                        question:
+                            "Какой тип данных используется для текста?",
+
+                        options: [
+                            "str",
+                            "int",
+                            "bool",
+                            "float"
+                        ],
+
+                        answer:
+                            "str"
+                    },
+
+
+                    {
+                        type: "choice",
+
+                        question:
+                            "Какой тип имеет значение 3.14?",
+
+                        options: [
+                            "float",
+                            "int",
+                            "str",
+                            "bool"
+                        ],
+
+                        answer:
+                            "float"
+                    },
+
+
+                    {
+                        type: "choice",
+
+                        question:
+                            "Какой тип используется для True и False?",
+
+                        options: [
+                            "bool",
+                            "str",
+                            "int",
+                            "float"
+                        ],
+
+                        answer:
+                            "bool"
+                    },
+
+
+                    {
+                        type: "input",
+
+                        question:
+                            "Создай переменную age со значением 18.",
+
+                        answer:
+                            "age = 18"
+                    }
+
+                ]
+
+            },
+
+
+            conditions: {
+
+                title: "Условия",
+
+                theory:
+                    "Условия позволяют программе принимать решения. Если условие истинно, выполняется соответствующий блок кода.",
+
+                code:
+`age = 18
+
+if age >= 18:
+    print("Совершеннолетний")`,
+
+                questions: [
+
+                    {
+                        type: "choice",
+
+                        question:
+                            "Какое ключевое слово начинает условие в Python?",
+
+                        options: [
+                            "if",
+                            "for",
+                            "while",
+                            "var"
+                        ],
+
+                        answer:
+                            "if"
+                    },
+
+
+                    {
+                        type: "choice",
+
+                        question:
+                            "Что произойдёт, если age = 20?",
+
+                        code:
+`if age >= 18:
+    print("OK")`,
+
+                        options: [
+                            "Выведется OK",
+                            "Ничего не произойдёт",
+                            "Программа удалится",
+                            "Возникнет ошибка"
+                        ],
+
+                        answer:
+                            "Выведется OK"
+                    },
+
+
+                    {
+                        type: "choice",
+
+                        question:
+                            "Какой оператор означает «больше или равно»?",
+
+                        options: [
+                            ">=",
+                            "<=",
+                            "==",
+                            "!="
+                        ],
+
+                        answer:
+                            ">="
+                    },
+
+
+                    {
+                        type: "choice",
+
+                        question:
+                            "Найди ошибку:",
+
+                        code:
+`if age >= 18
+    print("OK")`,
+
+                        options: [
+                            "Пропущено :",
+                            "Нельзя использовать age",
+                            "Нужно написать for",
+                            "Ошибки нет"
+                        ],
+
+                        answer:
+                            "Пропущено :"
+                    },
+
+
+                    {
+                        type: "input",
+
+                        question:
+                            "Напиши условие: если age больше или равно 18.",
+
+                        answer:
+                            "if age >= 18:"
+                    }
+
+                ]
+
+            },
+
+
+            loops: {
+
+                title: "Циклы",
+
+                theory:
+                    "Циклы позволяют повторять один и тот же блок кода несколько раз.",
+
+                code:
+`for i in range(3):
+    print(i)`,
+
+                questions: [
+
+                    {
+                        type: "choice",
+
+                        question:
+                            "Какое слово используется для цикла со счётчиком?",
+
+                        options: [
+                            "for",
+                            "if",
+                            "var",
+                            "print"
+                        ],
+
+                        answer:
+                            "for"
+                    },
+
+
+                    {
+                        type: "choice",
+
+                        question:
+                            "Сколько раз выполнится этот цикл?",
+
+                        code:
+`for i in range(5):
+    print(i)`,
+
+                        options: [
+                            "5",
+                            "4",
+                            "1",
+                            "10"
+                        ],
+
+                        answer:
+                            "5"
+                    },
+
+
+                    {
+                        type: "choice",
+
+                        question:
+                            "Что делает range(3)?",
+
+                        options: [
+                            "Создаёт последовательность из 3 значений",
+                            "Создаёт переменную",
+                            "Останавливает программу",
+                            "Проверяет условие"
+                        ],
+
+                        answer:
+                            "Создаёт последовательность из 3 значений"
+                    },
+
+
+                    {
+                        type: "choice",
+
+                        question:
+                            "Найди ошибку:",
+
+                        code:
+`for i in range(3)
+    print(i)`,
+
+                        options: [
+                            "Пропущено :",
+                            "Нужно заменить for на if",
+                            "Нельзя использовать i",
+                            "Ошибки нет"
+                        ],
+
+                        answer:
+                            "Пропущено :"
+                    },
+
+
+                    {
+                        type: "input",
+
+                        question:
+                            "Напиши цикл for, который повторяется 3 раза.",
+
+                        answer:
+`for i in range(3):`
+                    }
+
+                ]
+
+            }
+
+        };
+
+
+
+        /*
+        ==================================================
+        ДАННЫЕ УРОКОВ PASCAL
+        ==================================================
+        */
+
+
+        const pascalLessons = {
+
+
+            variables: {
+
+                title: "Переменные",
+
+                theory:
+                    "В Pascal переменные объявляются в разделе var. После имени переменной указывается её тип.",
+
+                code:
+`var
+    age: integer;
+    name: string;`,
+
+                questions: [
+
+                    {
+                        type: "choice",
+
+                        question:
+                            "В каком разделе Pascal объявляются переменные?",
+
+                        options: [
+                            "var",
+                            "begin",
+                            "if",
+                            "for"
+                        ],
+
+                        answer:
+                            "var"
+                    },
+
+
+                    {
+                        type: "choice",
+
+                        question:
+                            "Как объявить переменную age для целого числа?",
+
+                        options: [
+                            "age: integer;",
+                            "age = integer;",
+                            "integer age;",
+                            "var = age;"
+                        ],
+
+                        answer:
+                            "age: integer;"
+                    },
+
+
+                    {
+                        type: "choice",
+
+                        question:
+                            "Какой оператор присваивания используется в Pascal?",
+
+                        options: [
+                            ":=",
+                            "=",
+                            "==",
+                            "<-"
+                        ],
+
+                        answer:
+                            ":="
+                    },
+
+
+                    {
+                        type: "choice",
+
+                        question:
+                            "Найди ошибку:",
+
+                        code:
+`var
+    age integer;`,
+
+                        options: [
+                            "Пропущено :",
+                            "Нельзя использовать integer",
+                            "Нужно написать if",
+                            "Ошибки нет"
+                        ],
+
+                        answer:
+                            "Пропущено :"
+                    },
+
+
+                    {
+                        type: "input",
+
+                        question:
+                            "Запиши присваивание значения 10 переменной number.",
+
+                        answer:
+                            "number := 10;"
+                    }
+
+                ]
+
+            },
+
+
+            types: {
+
+                title: "Типы данных",
+
+                theory:
+                    "В Pascal используются разные типы данных. Например, integer — целое число, real — вещественное число, string — текст, boolean — логическое значение.",
+
+                code:
+`var
+    age: integer;
+    price: real;
+    name: string;
+    active: boolean;`,
+
+                questions: [
+
+                    {
+                        type: "choice",
+
+                        question:
+                            "Какой тип используется для целых чисел?",
+
+                        options: [
+                            "integer",
+                            "string",
+                            "real",
+                            "boolean"
+                        ],
+
+                        answer:
+                            "integer"
+                    },
+
+
+                    {
+                        type: "choice",
+
+                        question:
+                            "Какой тип используется для текста?",
+
+                        options: [
+                            "string",
+                            "integer",
+                            "real",
+                            "boolean"
+                        ],
+
+                        answer:
+                            "string"
+                    },
+
+
+                    {
+                        type: "choice",
+
+                        question:
+                            "Какой тип подходит для дробных чисел?",
+
+                        options: [
+                            "real",
+                            "integer",
+                            "string",
+                            "boolean"
+                        ],
+
+                        answer:
+                            "real"
+                    },
+
+
+                    {
+                        type: "choice",
+
+                        question:
+                            "Какой тип может хранить True или False?",
+
+                        options: [
+                            "boolean",
+                            "integer",
+                            "real",
+                            "string"
+                        ],
+
+                        answer:
+                            "boolean"
+                    },
+
+
+                    {
+                        type: "input",
+
+                        question:
+                            "Объяви переменную age типа integer.",
+
+                        answer:
+                            "age: integer;"
+                    }
+
+                ]
+
+            },
+
+
+            conditions: {
+
+                title: "Условия",
+
+                theory:
+                    "Условный оператор позволяет выполнить команду только тогда, когда условие является истинным.",
+
+                code:
+`if age >= 18 then
+    writeln('OK');`,
+
+                questions: [
+
+                    {
+                        type: "choice",
+
+                        question:
+                            "Какое слово используется после условия в Pascal?",
+
+                        options: [
+                            "then",
+                            "do",
+                            "if",
+                            "begin"
+                        ],
+
+                        answer:
+                            "then"
+                    },
+
+
+                    {
+                        type: "choice",
+
+                        question:
+                            "Что означает оператор = в условии?",
+
+                        options: [
+                            "Равно",
+                            "Присваивание",
+                            "Больше",
+                            "Не равно"
+                        ],
+
+                        answer:
+                            "Равно"
+                    },
+
+
+                    {
+                        type: "choice",
+
+                        question:
+                            "Что произойдёт, если age = 20?",
+
+                        code:
+`if age >= 18 then
+    writeln('OK');`,
+
+                        options: [
+                            "Выведется OK",
+                            "Ничего",
+                            "Произойдёт цикл",
+                            "Будет ошибка"
+                        ],
+
+                        answer:
+                            "Выведется OK"
+                    },
+
+
+                    {
+                        type: "choice",
+
+                        question:
+                            "Найди ошибку:",
+
+                        code:
+`if age >= 18
+    writeln('OK');`,
+
+                        options: [
+                            "Пропущено then",
+                            "Нельзя использовать age",
+                            "Нужно написать for",
+                            "Ошибки нет"
+                        ],
+
+                        answer:
+                            "Пропущено then"
+                    },
+
+
+                    {
+                        type: "input",
+
+                        question:
+                            "Напиши начало условия: если age больше или равно 18.",
+
+                        answer:
+                            "if age >= 18 then"
+                    }
+
+                ]
+
+            },
+
+
+            loops: {
+
+                title: "Циклы",
+
+                theory:
+                    "Циклы используются для многократного выполнения команд. Один из основных циклов Pascal — for.",
+
+                code:
+`for i := 1 to 5 do
+    writeln(i);`,
+
+                questions: [
+
+                    {
+                        type: "choice",
+
+                        question:
+                            "Какое слово используется для цикла со счётчиком?",
+
+                        options: [
+                            "for",
+                            "if",
+                            "var",
+                            "then"
+                        ],
+
+                        answer:
+                            "for"
+                    },
+
+
+                    {
+                        type: "choice",
+
+                        question:
+                            "Сколько раз выполнится цикл?",
+
+                        code:
+`for i := 1 to 5 do
+    writeln(i);`,
+
+                        options: [
+                            "5",
+                            "4",
+                            "1",
+                            "6"
+                        ],
+
+                        answer:
+                            "5"
+                    },
+
+
+                    {
+                        type: "choice",
+
+                        question:
+                            "Какое слово используется перед командой внутри цикла?",
+
+                        options: [
+                            "do",
+                            "then",
+                            "var",
+                            "if"
+                        ],
+
+                        answer:
+                            "do"
+                    },
+
+
+                    {
+                        type: "choice",
+
+                        question:
+                            "Найди ошибку:",
+
+                        code:
+`for i := 1 to 5
+    writeln(i);`,
+
+                        options: [
+                            "Пропущено do",
+                            "Нельзя использовать i",
+                            "Нельзя использовать 5",
+                            "Ошибки нет"
+                        ],
+
+                        answer:
+                            "Пропущено do"
+                    },
+
+
+                    {
+                        type: "input",
+
+                        question:
+                            "Напиши начало цикла от 1 до 5.",
+
+                        answer:
+                            "for i := 1 to 5 do"
+                    }
+
+                ]
+
+            }
+
+        };
+
+
+
+        /*
+        ==================================================
+        ТЕКУЩЕЕ СОСТОЯНИЕ ИГРЫ
+        ==================================================
+        */
+
+
+        let currentLanguage = "";
+
+        let currentTopic = "";
+
+        let currentQuestion = 0;
+
+
+
+        /*
+        ==================================================
+        ПОКАЗ ТЕМ
+        ==================================================
+        */
+
+
+        function showLessons(language) {
+
+            currentLanguage = language;
+
+
+            const lessons =
+                language === "Python"
+                    ? pythonLessons
+                    : pascalLessons;
+
+
+            const course =
+                document.getElementById("course");
+
+
+            course.innerHTML = `
+
+                <div class="course-box">
+
+                    <div class="course-header">
+
+                        <span class="pink-star">★</span>
+
+                        <h2>
+                            ${language}
+                        </h2>
+
+                        <span class="pink-star">★</span>
+
+                    </div>
+
+
+                    <p>
+                        Выбери тему
+                    </p>
+
+
+                    ${createLessonCard(
+                        "01",
+                        "variables",
+                        "Переменные",
+                        "Учимся хранить информацию."
+                    )}
+
+
+                    ${createLessonCard(
+                        "02",
+                        "types",
+                        "Типы данных",
+                        "Разбираемся с типами значений."
+                    )}
+
+
+                    ${createLessonCard(
+                        "03",
+                        "conditions",
+                        "Условия",
+                        "Учимся принимать решения."
+                    )}
+
+
+                    ${createLessonCard(
+                        "04",
+                        "loops",
+                        "Циклы",
+                        "Повторяем команды."
+                    )}
+
+                </div>
+
+            `;
+
+        }
+
+
+
+        function createLessonCard(
+            number,
+            topic,
+            title,
+            description
+        ) {
+
+            return `
+
+                <div class="lesson-card">
+
+                    <div class="lesson-number">
+                        ${number}
+                    </div>
+
+
+                    <div class="lesson-info">
+
+                        <h3>
+                            ${title}
+                        </h3>
+
+                        <p>
+                            ${description}
+                        </p>
+
+                    </div>
+
+
+                    <button
+                        onclick="openLesson('${topic}')"
+                    >
+
+                        Начать →
+
+                    </button>
+
+                </div>
+
+            `;
+
+        }
+
+
+
+        /*
+        ==================================================
+        ОТКРЫТИЕ УРОКА
+        ==================================================
+        */
+
+
+        function openLesson(topic) {
+
+            currentTopic = topic;
+
+            currentQuestion = 0;
+
+
+            const lessons =
+                currentLanguage === "Python"
+                    ? pythonLessons
+                    : pascalLessons;
+
+
+            const lesson =
+                lessons[topic];
+
+
+            const course =
+                document.getElementById("course");
+
+
+            course.innerHTML = `
+
+                <div class="course-box">
+
+                    <div class="course-header">
+
+                        <span class="pink-star">★</span>
+
+                        <h2>
+                            ${lesson.title}
+                        </h2>
+
+                        <span class="pink-star">★</span>
+
+                    </div>
+
+
+                    <p>
+                        ${currentLanguage}
+                    </p>
+
+
+                    <div class="theory-box">
+
+                        <h3>
+                            Теория
+                        </h3>
+
+
+                        <p>
+                            ${lesson.theory}
+                        </p>
+
+
+                        <pre><code>${lesson.code}</code></pre>
+
+                    </div>
+
+
+                    <p>
+                        В этом уроке
+                        ${lesson.questions.length}
+                        заданий.
+                    </p>
+
+
+                    <button
+                        class="start-button"
+                        onclick="showQuestion()"
+                    >
+
+                        Начать задания →
+
+                    </button>
+
+                </div>
+
+            `;
+
+        }
+
+
+
+        /*
+        ==================================================
+        ПОКАЗ ВОПРОСА
+        ==================================================
+        */
+
+
+        function showQuestion() {
+
+            const lessons =
+                currentLanguage === "Python"
+                    ? pythonLessons
+                    : pascalLessons;
+
+
+            const lesson =
+                lessons[currentTopic];
+
+
+            const question =
+                lesson.questions[currentQuestion];
+
+
+            const course =
+                document.getElementById("course");
+
+
+            let questionContent = "";
+
+
+            /*
+            ВОПРОС С ВАРИАНТАМИ
+            */
+
+
+            if (question.type === "choice") {
+
+                let options =
+                    [...question.options];
+
+
+                options =
+                    shuffle(options);
+
+
+                questionContent = `
+
+                    ${options.map(option => `
+
+                        <button
+                            class="answer-button"
+                            onclick="
+                                checkChoice(
+                                    '${escapeText(option)}'
+                                )
+                            "
+                        >
+
+                            ${option}
+
+                        </button>
+
+                    `).join("")}
+
+                `;
+
+            }
+
+
+
+            /*
+            ВОПРОС С ВВОДОМ КОДА
+            */
+
+
+            else if (question.type === "input") {
+
+                questionContent = `
+
+                    <input
+                        id="code-answer"
+                        type="text"
+                        placeholder="Напиши код здесь..."
+                        style="
+                            width: 80%;
+                            padding: 15px;
+                            border: 2px solid #f48fb1;
+                            border-radius: 15px;
+                            font-size: 16px;
+                        "
+                    >
+
+
+                    <br><br>
+
+
+                    <button
+                        class="start-button"
+                        onclick="checkInput()"
+                    >
+
+                        Проверить
+
+                    </button>
+
+                `;
+
+            }
+
+
+
+            course.innerHTML = `
+
+                <div class="course-box">
+
+                    <div class="course-header">
+
+                        <span class="pink-star">★</span>
+
+                        <h2>
+                            Задание ${currentQuestion + 1}
+                        </h2>
+
+                        <span class="pink-star">★</span>
+
+                    </div>
+
+
+                    <p>
+                        ${lesson.title}
+                    </p>
+
+
+                    <div class="question-box">
+
+
+                        <h3>
+                            ${question.question}
+                        </h3>
+
+
+                        ${
+                            question.code
+                                ? `<pre><code>${question.code}</code></pre>`
+                                : ""
+                        }
+
+
+                        ${questionContent}
+
+
+                        <p id="result"></p>
+
+
+                        <div id="next-button"></div>
+
+                    </div>
+
+                </div>
+
+            `;
+
+        }
+
+
+
+        /*
+        ==================================================
+        ПРОВЕРКА ВЫБОРА
+        ==================================================
+        */
+
+
+        function checkChoice(answer) {
+
+            const lessons =
+                currentLanguage === "Python"
+                    ? pythonLessons
+                    : pascalLessons;
+
+
+            const lesson =
+                lessons[currentTopic];
+
+
+            const question =
+                lesson.questions[currentQuestion];
+
+
+            const result =
+                document.getElementById("result");
+
+
+            const nextButton =
+                document.getElementById("next-button");
+
+
+            if (answer === question.answer) {
+
+                result.innerHTML =
+                    "Правильно! ♥";
+
+                result.className =
+                    "correct";
+
+
+                showNextButton(nextButton);
+
+            }
+
+
+            else {
+
+                result.innerHTML =
+                    "Неправильно. Попробуй ещё раз.";
+
+                result.className =
+                    "wrong";
+
+            }
+
+        }
+
+
+
+        /*
+        ==================================================
+        ПРОВЕРКА ВВЕДЁННОГО КОДА
+        ==================================================
+        */
+
+
+        function checkInput() {
+
+            const lessons =
+                currentLanguage === "Python"
+                    ? pythonLessons
+                    : pascalLessons;
+
+
+            const lesson =
+                lessons[currentTopic];
+
+
+            const question =
+                lesson.questions[currentQuestion];
+
+
+            const input =
+                document.getElementById("code-answer");
+
+
+            const result =
+                document.getElementById("result");
+
+
+            const nextButton =
+                document.getElementById("next-button");
+
+
+            const userAnswer =
+                input.value
+                    .trim()
+                    .replace(/\s+/g, " ");
+
+
+            const correctAnswer =
+                question.answer
+                    .trim()
+                    .replace(/\s+/g, " ");
+
+
+            if (
+                userAnswer.toLowerCase()
+                ===
+                correctAnswer.toLowerCase()
+            ) {
+
+                result.innerHTML =
+                    "Правильно! ★";
+
+                result.className =
+                    "correct";
+
+
+                showNextButton(nextButton);
+
+            }
+
+
+            else {
+
+                result.innerHTML =
+                    "Пока неправильно. Проверь запись.";
+
+                result.className =
+                    "wrong";
+
+            }
+
+        }
+
+
+
+        /*
+        ==================================================
+        КНОПКА «ДАЛЕЕ»
+        ==================================================
+        */
+
+
+        function showNextButton(button) {
+
+            button.innerHTML = `
+
+                <button
+                    class="start-button"
+                    onclick="nextQuestion()"
+                >
+
+                    Далее →
+
+                </button>
+
+            `;
+
+        }
+
+
+
+        /*
+        ==================================================
+        СЛЕДУЮЩИЙ ВОПРОС
+        ==================================================
+        */
+
+
+        function nextQuestion() {
+
+            const lessons =
+                currentLanguage === "Python"
+                    ? pythonLessons
+                    : pascalLessons;
+
+
+            const lesson =
+                lessons[currentTopic];
+
+
+            currentQuestion++;
+
+
+            if (
+                currentQuestion
+                <
+                lesson.questions.length
+            ) {
+
+                showQuestion();
+
+            }
+
+
+            else {
+
+                finishLesson();
+
+            }
+
+        }
+
+
+
+        /*
+        ==================================================
+        ЗАВЕРШЕНИЕ УРОКА
+        ==================================================
+        */
+
+
+        function finishLesson() {
+
+            const course =
+                document.getElementById("course");
+
+
+            course.innerHTML = `
+
+                <div class="course-box">
+
+                    <div class="course-header">
+
+                        <span class="pink-star">
+                            ★
+                        </span>
+
+                        <h2>
+                            Урок завершён!
+                        </h2>
+
+                        <span class="pink-star">
+                            ★
+                        </span>
+
+                    </div>
+
+
+                    <p>
+                        Отличная работа!
+                    </p>
+
+
+                    <div class="theory-box">
+
+                        <h3>
+                            Ты прошёл(а) все
+                            ${getQuestionCount()}
+                            задания.
+                        </h3>
+
+
+                        <p>
+                            Теперь можно перейти
+                            к следующей теме.
+                        </p>
+
+                    </div>
+
+
+                    <button
+                        class="start-button"
+                        onclick="
+                            showLessons('${currentLanguage}')
+                        "
+                    >
+
+                        К темам →
+
+                    </button>
+
+                </div>
+
+            `;
+
+        }
+
+
+
+        function getQuestionCount() {
+
+            const lessons =
+                currentLanguage === "Python"
+                    ? pythonLessons
+                    : pascalLessons;
+
+
+            return lessons[currentTopic]
+                .questions.length;
+
+        }
+
+
+
+        /*
+        ==================================================
+        ПЕРЕМЕШИВАНИЕ ВАРИАНТОВ
+        ==================================================
+        */
+
+
+        function shuffle(array) {
+
+            for (
+                let i = array.length - 1;
+                i > 0;
+                i--
+            ) {
+
+                const j =
+                    Math.floor(
+                        Math.random() * (i + 1)
+                    );
+
+
+                [
+                    array[i],
+                    array[j]
+                ] = [
+                    array[j],
+                    array[i]
+                ];
+
+            }
+
+
+            return array;
+
+        }
+
+
+
+        /*
+        ==================================================
+        ЗАЩИТА ТЕКСТА
+        ==================================================
+        */
+
+
+        function escapeText(text) {
+
+            return text
+                .replace(/'/g, "\\'");
+
+        }
+
+
+    </script>
+
+
+</body>
+
+</html>
